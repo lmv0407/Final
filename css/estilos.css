@@ -1,0 +1,143 @@
+:root {
+  --color-tinta: #14213d;       /* azul marino: barra lateral y superior */
+  --color-principal: #0e7490;   /* verde azulado: botones principales   */
+  --color-principal-osc: #0b5a70;
+  --color-fondo: #eef2f6;
+  --color-acento: #f59e0b;      /* ámbar: carpeta activa                */
+
+  /* Variables de Bootstrap que cambiamos */
+  --bs-primary: var(--color-principal);
+  --bs-primary-rgb: 14, 116, 144;
+  --bs-link-color: var(--color-principal);
+}
+
+body {
+  background-color: var(--color-fondo);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Botones primarios con nuestro color */
+.btn-primary {
+  --bs-btn-bg: var(--color-principal);
+  --bs-btn-border-color: var(--color-principal);
+  --bs-btn-hover-bg: var(--color-principal-osc);
+  --bs-btn-hover-border-color: var(--color-principal-osc);
+  --bs-btn-active-bg: var(--color-principal-osc);
+  --bs-btn-active-border-color: var(--color-principal-osc);
+}
+.btn-outline-primary {
+  --bs-btn-color: var(--color-principal);
+  --bs-btn-border-color: var(--color-principal);
+  --bs-btn-hover-bg: var(--color-principal);
+  --bs-btn-hover-border-color: var(--color-principal);
+  --bs-btn-active-bg: var(--color-principal);
+  --bs-btn-active-border-color: var(--color-principal);
+}
+
+/* ---------- Inicio de sesión ---------- */
+.login-fondo {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--color-tinta) 0%, #1d3557 55%, var(--color-principal) 100%);
+}
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 1rem;
+}
+.login-icono {
+  font-size: 3rem;
+  color: var(--color-principal);
+}
+
+/* ---------- Barra superior ---------- */
+.barra-superior {
+  background-color: var(--color-tinta);
+}
+
+/* ---------- Barra lateral ---------- */
+.barra-lateral {
+  background-color: var(--color-tinta) !important;
+  color: #ffffff !important;
+  width: 100%;
+}
+@media (min-width: 992px) {
+  .barra-lateral {
+    position: sticky;
+    top: 56px;
+    min-height: calc(100vh - 56px);
+    height: auto;
+    overflow-y: auto;
+  }
+}
+.barra-lateral .offcanvas-title,
+.barra-lateral .offcanvas-body,
+.barra-lateral p,
+.barra-lateral span {
+  color: #ffffff !important;
+}
+.barra-lateral .list-group-item {
+  background-color: transparent !important;
+  color: #ffffff !important;
+  border: 0;
+  border-left: 4px solid transparent;
+  border-radius: 0.375rem;
+  margin-bottom: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  text-align: left;
+}
+.barra-lateral .list-group-item:hover,
+.barra-lateral .list-group-item:focus-visible {
+  background-color: rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+}
+.barra-lateral .list-group-item.active {
+  background-color: rgba(255, 255, 255, 0.24) !important;
+  border-left-color: var(--color-acento);
+  color: #ffffff !important;
+  font-weight: 600;
+}
+.barra-lateral .list-group-item .badge {
+  background-color: #ffffff !important;
+  color: var(--color-tinta) !important;
+}
+/* ---------- Tarjetas de documentos ---------- */
+.doc-card {
+  border: 0;
+  border-top: 4px solid var(--color-principal);
+  border-radius: 0.5rem;
+}
+.doc-vista {
+  height: 140px;
+  background: #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 0.375rem;
+}
+.doc-vista img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.doc-vista i {
+  font-size: 3.5rem;
+  color: #64748b;
+}
+.doc-nombre {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Detalles ---------- */
+:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
